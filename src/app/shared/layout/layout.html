@@ -1,0 +1,46 @@
+<!-- src/app/shared/layout/layout.html -->
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #sidenav mode="side" opened class="sidenav">
+    <!-- Logo / Titre du menu -->
+    <div class="sidenav-header">
+      <mat-icon>account_balance</mat-icon>
+      <span>eBulletin</span>
+    </div>
+
+    <!-- Navigation -->
+    <mat-nav-list>
+      @for (item of menuItems; track item.route) {
+        <a mat-list-item [routerLink]="item.route" routerLinkActive="active-link">
+          <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+          <span matListItemTitle>{{ item.label }}</span>
+        </a>
+      }
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <!-- Contenu principal -->
+  <mat-sidenav-content>
+    <!-- Barre supérieure -->
+    <mat-toolbar color="primary">
+      <button mat-icon-button (click)="sidenav.toggle()" class="menu-button">
+        <mat-icon>menu</mat-icon>
+      </button>
+
+      <span>{{ appTitle }}</span>
+      <span class="toolbar-spacer"></span>
+
+      <button mat-icon-button matBadge="4" matBadgeColor="warn" style="margin-right: 8px">
+        <mat-icon>notifications</mat-icon>
+      </button>
+
+      <button mat-icon-button>
+        <mat-icon>account_circle</mat-icon>
+      </button>
+    </mat-toolbar>
+
+    <!-- Zone où s'affichent les pages -->
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>
